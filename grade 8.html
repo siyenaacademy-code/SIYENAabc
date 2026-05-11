@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siyena Academy | Grade 08 Reports</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <style>
+        :root { --primary-blue: #1a4b6d; --albion-yellow: #fac300; }
+        body { font-family: 'Poppins', sans-serif; background-color: #f4f7f6; }
+
+        .report-header { background: #4a5d23; color: white; padding: 40px 0; text-align: center; border-bottom: 5px solid var(--albion-yellow); }
+        .report-header img { width: 120px; margin-bottom: 15px; }
+
+        .report-container { margin-top: -30px; }
+        
+        .report-card { 
+            background: #fff; border-radius: 15px; padding: 20px 25px; 
+            margin-bottom: 20px; display: flex; align-items: center; 
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05); transition: 0.3s;
+            text-decoration: none !important; color: #333; border-left: 6px solid var(--primary-blue);
+        }
+        .report-card:hover { transform: translateX(10px); border-left-color: var(--albion-yellow); }
+        
+        .report-num { font-weight: 900; font-size: 22px; color: var(--primary-blue); margin-right: 20px; width: 30px; }
+        .report-title { flex-grow: 1; font-weight: 700; font-size: 18px; }
+        .report-icon { color: var(--primary-blue); font-size: 20px; }
+
+        /* Footer Style */
+        footer { margin-top: 50px; padding: 30px; background: var(--primary-blue); color: #fff; text-align: center; }
+    </style>
+</head>
+<body>
+
+    <div class="report-header">
+        <div class="container">
+            <img src="SIYENA ACCADEMY LOGO ICON.png">
+            <h1 class="font-weight-bold">Grade 08 - REPORTS</h1>
+            <p>Siyena Academy Learning Management System</p>
+        </div>
+    </div>
+
+    <div class="container report-container">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                
+                <a href="ATTENDANCE.HTML" target="_blank" class="report-card">
+                    <div class="report-num">1.</div>
+                    <div class="report-title">Class Attendance</div>
+                    <div class="report-icon"><i class="fas fa-external-link-alt"></i></div>
+                </a>
+
+                <a href="FEES.HTML" target="_blank" class="report-card">
+                    <div class="report-num">2.</div>
+                    <div class="report-title">Class Fees (Science)</div>
+                    <div class="report-icon"><i class="fas fa-external-link-alt"></i></div>
+                </a>
+
+                <a href="ICT FEES.HTML" target="_blank" class="report-card" style="border-left-color: #27ae60;">
+                    <div class="report-num">3.</div>
+                    <div class="report-title">Class Fees (ICT)</div>
+                    <div class="report-icon"><i class="fas fa-external-link-alt"></i></div>
+                </a>
+
+                <a href="HISTORY FEES.HTML" target="_blank" class="report-card" style="border-left-color: #8e44ad;">
+                    <div class="report-num">4.</div>
+                    <div class="report-title">Class Fees (History)</div>
+                    <div class="report-icon"><i class="fas fa-external-link-alt"></i></div>
+                </a>
+
+                <a href="TEST MARKS.HTML" target="_blank" class="report-card">
+                    <div class="report-num">5.</div>
+                    <div class="report-title">Monthly Test Marks</div>
+                    <div class="report-icon"><i class="fas fa-external-link-alt"></i></div>
+                </a>
+
+                <a href="HOMEWORK.HTML" target="_blank" class="report-card">
+                    <div class="report-num">6.</div>
+                    <div class="report-title">Homework & Paper Submissions</div>
+                    <div class="report-icon"><i class="fas fa-external-link-alt"></i></div>
+                </a>
+
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p class="mb-0">© 2026 Siyena Academy | Powered by Gisara Sasvidu</p>
+    </footer>
+
+</body>
+</html>

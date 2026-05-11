@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paper Bank | Siyena Academy</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-app.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-database.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/8.10.0/firebase-storage.js"></script>
+
+    <style>
+        :root {
+            --siyena-blue: #1a4b6d;
+            --siyena-yellow: #fac300;
+            --light-bg: #f8fafc;
+        }
+
+        #main-content { display: none; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--light-bg); color: #333; }
+
+        /* Navbar */
+        .navbar { background: #fff; padding: 15px 60px; border-bottom: 4px solid var(--siyena-yellow); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .navbar-brand img { height: 50px; margin-right: 15px; }
+        .navbar-brand { font-weight: 900; font-size: 24px; color: var(--siyena-blue) !important; }
+
+        /* Hero Section */
+        .paper-hero { 
+            background: linear-gradient(rgba(26, 75, 109, 0.8), rgba(26, 75, 109, 0.8)), 
+                        url('https://images.unsplash.com/photo-1456513080510-7bf3a84b82f8?auto=format&fit=crop&w=1920&q=80');
+            background-size: cover; background-position: center;
+            padding: 80px 0; text-align: center; color: #fff; border-bottom: 10px solid var(--siyena-yellow);
+        }
+
+        /* Paper Cards */
+        .paper-card {
+            background: #fff; border-radius: 20px; padding: 25px; margin-bottom: 20px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05); transition: 0.3s;
+            border-left: 8px solid var(--siyena-blue); display: flex; align-items: center; justify-content: space-between;
+        }
+        .paper-card:hover { transform: translateX(10px); border-left-color: var(--siyena-yellow); }
+        .download-btn { background: var(--siyena-blue); color: #fff; padding: 10px 25px; border-radius: 50px; font-weight: 600; text-decoration: none !important; }
+        .download-btn:hover { background: var(--siyena-yellow); color: #000; }
+
+        /* Loader */
+        .loader { border: 4px solid #f3f3f3; border-top: 4px solid var(--siyena-yellow); border-radius: 50%; width: 30px; height: 30px; animation: spin 1s linear infinite; display: none; margin: 10px auto; }
+        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+    </style>
+</head>
+<body onload="checkPassword()">
+
+    <div id="main-content">
+        <nav class="navbar navbar-expand-lg sticky-top">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <img src="SIYENA ACCADEMY LOGO ICON.png" alt="Logo"> SIYENA ACADEMY
+                </a>
+                <div class="ml-auto">
+                    <button class="btn btn-warning font-weight-bold shadow-sm" style="border-radius: 50px;" data-toggle="modal" data-target="#uploadModal">
+                        <i class="fas fa-upload"></i> UPLOAD PAPER
+                    </button>
+                    <a href="index.html" class="btn btn-outline-primary ml-2 font-weight-bold" style="border-radius: 50px;">HOME</a>
+                </div>
+            </div>
+        </nav>
+
+        <header class="paper-hero">
+            <div class="container animate__animated animate__fadeIn">
+                <h1 class="display-4 font-weight-bold">PAPER BANK</h1>
+                <p class="lead">Siyena Academy Digital Resource Center</p>
+            </div>
+        </header>
+
+        <div class="container mt-5">
+            <div id="papers-display-area">
+                <h4 class="text-center text-muted">Loading Resources...</h4>
+            </div>
+        </div>
+
+        <footer class="py-5 bg-dark text-white text-center mt-5">
+            <p class="mb-0">© 2026 Siyena Academy. Developed by Gisara Sasvidu.</p>
+        </footer>
+    </div>
+
+    <div class="modal fade" id="uploadModal" tabindex="-1">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content" style="border-radius: 20px;">
+                <div class="modal-header bg-primary text-white" style="border-radius: 20px 20px 0 0;">
+                    <h5 class="modal-title font-weight-bold">Upload New Paper</h5>
+                    <button type="button" class="close text-white" data-dismiss="modal">&times;</button>
+                </div>
+                <div class="modal-body p-4">
+                    <input type="text" id="paperTitle" class="form-control mb-3" placeholder="Enter Paper Title (e.g. Science Grade 08)">
+                    <div class="custom-file mb-3">
+                        <input type="file" id="paperFile" class="custom-file-input" accept=".pdf">
+                        <label class="custom-file-label">Choose PDF File</label>
+                    </div>
+                    <div id="uploadStatus" class="text-center font-weight-bold text-primary"></div>
+                    <div class="loader" id="loader"></div>
+                </div>
+                <div class="modal-footer border-0">
+                    <button class="btn btn-primary btn-block font-weight-bold" onclick="uploadPaper()">START UPLOAD</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- FIREBASE CONFIGURATION (From your image) ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyB3AvWK-fRdFKB148usJOaewh35vWeqdxI",
+            authDomain: "siyena-academy-14048.firebaseapp.com",
+            projectId: "siyena-academy-14048",
+            storageBucket: "siyena-academy-14048.firebasestorage.app",
+            messagingSenderId: "526608715280",
+            appId: "1:526608715280:web:bf1e7d103dc977e7190495",
+            measurementId: "G-BB0NMJZPFQ",
+            databaseURL: "https://siyena-academy-14048-default-rtdb.firebaseio.com"
+        };
+
+        firebase.initializeApp(firebaseConfig);
+        const database = firebase.database();
+        const storage = firebase.storage();
+
+        function checkPassword() {
+            var password = prompt("Enter Access Password:", "");
+            if (password === "SIYENA@6753") {
+                document.getElementById("main-content").style.display = "block";
+                loadPapers();
+            } else {
+                alert("Access Denied!");
+                window.location.href = "index.html";
+            }
+        }
+
+        // --- UPLOAD FUNCTION ---
+        function uploadPaper() {
+            const file = document.getElementById('paperFile').files[0];
+            const title = document.getElementById('paperTitle').value;
+            const loader = document.getElementById('loader');
+            const status = document.getElementById('uploadStatus');
+
+            if (!file || !title) {
+                alert("Please provide both a title and a file.");
+                return;
+            }
+
+            loader.style.display = "block";
+            status.innerText = "Uploading to Cloud...";
+
+            const storageRef = storage.ref('papers/' + file.name);
+            const uploadTask = storageRef.put(file);
+
+            uploadTask.on('state_changed', 
+                null, 
+                (error) => { alert("Upload failed: " + error.message); loader.style.display = "none"; }, 
+                () => {
+                    uploadTask.snapshot.ref.getDownloadURL().then((url) => {
+                        database.ref('paperbank').push({
+                            title: title,
+                            url: url,
+                            date: new Date().toLocaleDateString()
+                        }).then(() => {
+                            status.innerText = "Success!";
+                            loader.style.display = "none";
+                            setTimeout(() => { $('#uploadModal').modal('hide'); location.reload(); }, 1500);
+                        });
+                    });
+                }
+            );
+        }
+
+        // --- LOAD DATA FUNCTION ---
+        function loadPapers() {
+            const display = document.getElementById('papers-display-area');
+            database.ref('paperbank').on('value', (snapshot) => {
+                display.innerHTML = "";
+                if (!snapshot.exists()) {
+                    display.innerHTML = "<p class='text-center'>No papers available yet.</p>";
+                    return;
+                }
+                snapshot.forEach((child) => {
+                    const data = child.val();
+                    display.innerHTML += `
+                        <div class="paper-card animate__animated animate__fadeInUp">
+                            <div>
+                                <h5 class="font-weight-bold mb-1">${data.title}</h5>
+                                <small class="text-muted"><i class="far fa-calendar-alt"></i> Uploaded on: ${data.date}</small>
+                            </div>
+                            <a href="${data.url}" target="_blank" class="download-btn shadow-sm">
+                                <i class="fas fa-file-pdf"></i> DOWNLOAD
+                            </a>
+                        </div>
+                    `;
+                });
+            });
+        }
+
+        // Display selected file name
+        document.querySelector('.custom-file-input').addEventListener('change', function(e) {
+            var fileName = e.target.files[0].name;
+            document.querySelector('.custom-file-label').innerText = fileName;
+        });
+    </script>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siyena Academy | Documents Manager</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-storage-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/9.6.10/firebase-firestore-compat.js"></script>
+
+    <style>
+        body { font-family: 'Poppins', sans-serif; background-color: #f4f7f6; padding-bottom: 50px; }
+        .doc-header { background: #1a4b6d; color: white; padding: 60px 0; text-align: center; margin-bottom: 40px; border-bottom: 5px solid #fac300; }
+        
+        /* Upload Box */
+        .upload-section { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin-bottom: 50px; }
+        
+        /* Document Cards */
+        .doc-card { 
+            background: #fff; border-radius: 12px; padding: 20px; display: flex; align-items: center; 
+            margin-bottom: 15px; transition: 0.3s; border: 1px solid #eee; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .doc-card:hover { transform: scale(1.01); box-shadow: 0 8px 20px rgba(0,0,0,0.1); border-color: #fac300; }
+        .doc-icon { font-size: 30px; color: #e74c3c; margin-right: 20px; }
+        .doc-details { flex-grow: 1; }
+        .doc-details h6 { margin: 0; font-weight: 700; color: #333; }
+        .doc-details p { margin: 0; font-size: 12px; color: #888; }
+        .btn-download { background: #1a4b6d; color: white; border-radius: 50px; padding: 8px 20px; font-size: 14px; text-decoration: none; }
+        .btn-download:hover { background: #fac300; color: #fff; text-decoration: none; }
+
+        .progress { display: none; height: 10px; margin-top: 10px; }
+    </style>
+</head>
+<body>
+
+    <div class="doc-header">
+        <h1>DOCUMENTS REPOSITORY</h1>
+        <p>Siyena Academy - Official Learning Materials</p>
+    </div>
+
+    <div class="container">
+        <div class="upload-section">
+            <h4 class="mb-4"><i class="fas fa-upload"></i> Upload New Document</h4>
+            <div class="row">
+                <div class="col-md-5">
+                    <input type="text" id="docName" class="form-control mb-2" placeholder="Document Name (e.g. Grade 8 Maths Tute)">
+                </div>
+                <div class="col-md-5">
+                    <input type="file" id="filePicker" class="form-control mb-2">
+                </div>
+                <div class="col-md-2">
+                    <button class="btn btn-primary btn-block" onclick="uploadFile()">UPLOAD</button>
+                </div>
+            </div>
+            <div class="progress" id="progBarDiv">
+                <div id="progBar" class="progress-bar progress-bar-striped progress-bar-animated" role="progressbar" style="width: 0%"></div>
+            </div>
+        </div>
+
+        <div class="section-title mb-4">
+            <h3 style="font-weight: 800; border-left: 5px solid #fac300; padding-left: 15px;">Available Documents</h3>
+        </div>
+        
+        <div id="documentsList">
+            <p class="text-center text-muted">Loading documents...</p>
+        </div>
+    </div>
+
+    <script>
+        // --- FIREBASE CONFIGURATION (Based on your image) ---
+        const firebaseConfig = {
+            apiKey: "AIzaSyC2jakpSLFUuO6rj0vsEe1d-4bQ5BB32NE",
+            authDomain: "siyena-academy.firebaseapp.com",
+            databaseURL: "https://siyena-academy-default-rtdb.firebaseio.com",
+            projectId: "siyena-academy",
+            storageBucket: "siyena-academy.firebasestorage.app",
+            messagingSenderId: "578283555155",
+            appId: "1:578283555155:web:9f4acf8be2e9b6a37b9a6",
+            measurementId: "G-CG2Z2N17NZ"
+        };
+
+        // Initialize
+        firebase.initializeApp(firebaseConfig);
+        const storage = firebase.storage();
+        const db = firebase.firestore();
+
+        // --- 1. UPLOAD FUNCTION ---
+        function uploadFile() {
+            const file = document.getElementById('filePicker').files[0];
+            const name = document.getElementById('docName').value;
+            
+            if (!file || !name) {
+                alert("Please select a file and enter a name!");
+                return;
+            }
+
+            const storageRef = storage.ref('documents/' + file.name);
+            const uploadTask = storageRef.put(file);
+
+            document.getElementById('progBarDiv').style.display = 'block';
+
+            uploadTask.on('state_changed', 
+                (snapshot) => {
+                    const progress = (snapshot.bytesTransferred / snapshot.totalBytes) * 100;
+                    document.getElementById('progBar').style.width = progress + '%';
+                }, 
+                (error) => { alert("Upload failed!"); }, 
+                () => {
+                    uploadTask.snapshot.ref.getDownloadURL().then((downloadURL) => {
+                        // Firestore එකේ විස්තර Save කිරීම
+                        db.collection("siyena_docs").add({
+                            title: name,
+                            url: downloadURL,
+                            fileName: file.name,
+                            timestamp: firebase.firestore.FieldValue.serverTimestamp()
+                        }).then(() => {
+                            alert("Document Uploaded Successfully!");
+                            location.reload(); 
+                        });
+                    });
+                }
+            );
+        }
+
+        // --- 2. LOAD DOCUMENTS FUNCTION ---
+        function loadDocuments() {
+            const listDiv = document.getElementById('documentsList');
+            
+            db.collection("siyena_docs").orderBy("timestamp", "desc").get().then((querySnapshot) => {
+                listDiv.innerHTML = ""; // Clear loader
+                
+                if (querySnapshot.empty) {
+                    listDiv.innerHTML = "<p class='text-center'>No documents found.</p>";
+                    return;
+                }
+
+                querySnapshot.forEach((doc) => {
+                    const data = doc.data();
+                    const docHTML = `
+                        <div class="doc-card">
+                            <div class="doc-icon"><i class="fas fa-file-pdf"></i></div>
+                            <div class="doc-details">
+                                <h6>${data.title}</h6>
+                                <p>File: ${data.fileName}</p>
+                            </div>
+                            <a href="${data.url}" target="_blank" class="btn-download">
+                                <i class="fas fa-download"></i> Download
+                            </a>
+                        </div>
+                    `;
+                    listDiv.innerHTML += docHTML;
+                });
+            });
+        }
+
+        // පේජ් එක ලෝඩ් වෙනකොටම ලිස්ට් එක පෙන්වන්න
+        loadDocuments();
+    </script>
+</body>
+</html>

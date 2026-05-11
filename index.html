@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Siyena Academy | Ultra Premium LMS</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;900&display=swap" rel="stylesheet">
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+    <script>
+        function checkPassword() {
+            var password = prompt("Please enter the access password:", "");
+            if (password === "SIYENA@6753") {
+                document.getElementById("main-content").style.display = "block";
+            } else {
+                alert("Wrong password! Access Denied.");
+                window.location.reload(); 
+            }
+        }
+    </script>
+
+    <style>
+        :root {
+            --siyena-blue: #1a4b6d;
+            --siyena-yellow: #fac300;
+            --light-bg: #f8fafc;
+        }
+
+        #main-content { display: none; }
+        body { font-family: 'Poppins', sans-serif; background-color: var(--light-bg); color: #333; overflow-x: hidden; }
+
+        /* Navbar */
+        .navbar { background: #fff; padding: 15px 60px; border-bottom: 4px solid var(--siyena-yellow); box-shadow: 0 5px 15px rgba(0,0,0,0.05); }
+        .navbar-brand img { height: 55px; margin-right: 15px; }
+        .navbar-brand { font-weight: 900; font-size: 26px; color: var(--siyena-blue) !important; letter-spacing: 1px; }
+
+        /* Hero Section - New Educational Colorful Wallpaper */
+        .hero-header { 
+            background: linear-gradient(rgba(26, 75, 109, 0.75), rgba(26, 75, 109, 0.75)), 
+                        url('https://images.unsplash.com/photo-1513542789411-b6a5d4f31634?ixlib=rb-4.0.3&auto=format&fit=crop&w=1920&q=80');
+            background-size: cover;
+            background-position: center;
+            background-attachment: fixed;
+            padding: 130px 0; 
+            text-align: center; 
+            color: #fff;
+        }
+        .hero-header img { 
+            height: 280px; 
+            margin-bottom: 30px; 
+            filter: drop-shadow(0 0 20px rgba(255,255,255,0.5)); 
+        }
+        .hero-header h1 { font-size: 4.5rem; font-weight: 900; text-shadow: 3px 3px 10px rgba(0,0,0,0.4); }
+        .hero-header p { font-size: 26px; color: var(--siyena-yellow); font-weight: 600; max-width: 900px; margin: 0 auto; text-shadow: 1px 1px 3px rgba(0,0,0,0.3); }
+
+        /* Grade Strip */
+        .grade-strip { display: flex; width: 100%; height: 130px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); overflow-x: auto; white-space: nowrap; background: #fff; }
+        .grade-btn { flex: 0 0 200px; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #fff; text-decoration: none; transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275); font-weight: 800; border-right: 1px solid rgba(255,255,255,0.15); }
+        .grade-btn i { font-size: 2.5rem; margin-bottom: 5px; }
+        .grade-btn:hover { filter: brightness(1.15); transform: scale(1.05); z-index: 5; color: #fff; text-decoration: none; box-shadow: inset 0 0 20px rgba(0,0,0,0.1); }
+        
+        .c6 { background: #1e40af; } .c7 { background: #0e7490; } .c8 { background: #be123c; }
+        .c9 { background: #e11d48; } .c10 { background: #d97706; } .c11 { background: #f59e0b; }
+
+        /* Content Images Section */
+        .content-showcase { padding: 80px 0; background: #fff; }
+        .img-box { transition: 0.4s; border-radius: 20px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.1); }
+        .img-box:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+
+        /* Contact Section */
+        .contact-section { padding: 100px 0; background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); }
+        .contact-card { background: #fff; padding: 50px; border-radius: 40px; box-shadow: 0 30px 60px rgba(0,0,0,0.1); border-bottom: 12px solid var(--siyena-blue); }
+        .form-control { border-radius: 15px; border: 2px solid #edf2f7; padding: 25px; margin-bottom: 20px; transition: 0.3s; }
+        .form-control:focus { border-color: var(--siyena-yellow); box-shadow: none; background: #fffcf0; }
+        .btn-post { background: var(--siyena-blue); color: #fff; font-weight: 800; border-radius: 15px; padding: 18px; width: 100%; border: none; font-size: 1.1rem; letter-spacing: 1px; transition: 0.4s; }
+        .btn-post:hover { background: var(--siyena-yellow); color: #000; transform: translateY(-3px); box-shadow: 0 10px 20px rgba(250, 195, 0, 0.3); }
+
+        /* Footer */
+        .mega-footer { background-color: var(--siyena-blue); color: #ffffff; padding: 90px 0 0; border-top: 10px solid var(--siyena-yellow); }
+        .footer-logo { height: 130px; filter: drop-shadow(0 0 10px rgba(255,255,255,0.2)); }
+        .footer-text { line-height: 1.8; color: #cbd5e0; font-size: 15px; text-align: center; max-width: 900px; margin: 0 auto; }
+        .bottom-bar { background-color: #0a1f2e; padding: 30px 0; margin-top: 60px; color: #94a3b8; border-top: 1px solid rgba(255,255,255,0.05); }
+    </style>
+</head>
+<body onload="checkPassword()">
+
+    <div id="main-content">
+        <nav class="navbar navbar-expand-lg sticky-top">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="index.html">
+                    <img src="SIYENA ACCADEMY LOGO ICON.png" alt="Logo"> SIYENA ACADEMY
+                </a>
+                <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+                    <span class="navbar-toggler-icon"><i class="fas fa-bars"></i></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <ul class="navbar-nav ml-auto">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about us.html">About Us</a></li>
+                        <li class="nav-item"><a class="nav-link" href="results.html">Results</a></li>
+			<li class="nav-item"><a class="nav-link" href="documents.html">Documents</a></li>
+			<li class="nav-item"><a class="nav-link" href="news.html">News</a></li>
+			<li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+			<li class="nav-item"><a class="nav-link" href="contact.html">Contat us</a></li>
+			<li class="nav-item"><a class="nav-link" href="paper bank.html">Paper bank</a></li>
+                        <li class="nav-item"><a class="nav-link btn btn-warning px-4 ml-lg-4 text-dark font-weight-bold" href="STUDENT INFORMATION.HTML" style="border-radius: 50px;">STUDENT DATA</a></li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <header class="hero-header">
+            <div class="container">
+                <img src="SIYENA ACCADEMY LOGO ICON.png" class="animate__animated animate__zoomIn" alt="Logo">
+                <h1 class="animate__animated animate__fadeInDown">SIYENA ACADEMY</h1>
+                <p class="animate__animated animate__fadeInUp">SIYENA ACADEMY PANADURA CONTACT 0705341210</p>
+            </div>
+        </header>
+
+        <div class="grade-strip">
+            <a href="#grade6" class="grade-btn c6"><i class="fas fa-microscope"></i><span>GRADE 06</span></a>
+            <a href="#grade7" class="grade-btn c7"><i class="fas fa-dna"></i><span>GRADE 07</span></a>
+            <a href="grade 8.html" class="grade-btn c8"><i class="fas fa-flask"></i><span>GRADE 08</span></a>
+            <a href="#grade9" class="grade-btn c9"><i class="fas fa-calculator"></i><span>GRADE 09</span></a>
+            <a href="#grade10" class="grade-btn c10"><i class="fas fa-atom"></i><span>GRADE 10</span></a>
+            <a href="#grade11" class="grade-btn c11"><i class="fas fa-graduation-cap"></i><span>GRADE 11</span></a>
+        </div>
+
+        <section class="content-showcase">
+            <div class="container">
+                <div class="row text-center">
+                    <div class="col-md-6 mb-5">
+                        <div class="img-box">
+                            <img src="siyena files.jpg" class="img-fluid" alt="Educational Files">
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-5">
+                        <div class="img-box">
+                            <img src="siyena files 2.png" class="img-fluid" alt="Digital Learning">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="contact-section">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-6 col-md-8">
+                        <div class="contact-card animate__animated animate__fadeInUp">
+                            <h2 class="text-center font-weight-bold mb-5" style="color: var(--siyena-blue); letter-spacing: 1px;">GET IN TOUCH</h2>
+                            <form>
+                                <input type="text" class="form-control" placeholder="Student Full Name" required>
+                                <input type="email" class="form-control" placeholder="Email Address" required>
+                                <textarea class="form-control" rows="4" placeholder="How can we help you?" required></textarea>
+                                <button type="submit" class="btn btn-post shadow">SEND MESSAGE</button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer class="mega-footer">
+            <div class="container pb-5 text-center">
+                <img src="SIYENA ACCADEMY LOGO ICON.png">
+                <h3 class="text-warning font-weight-bold mb-4">Siyena Academy</h1>
+                <p class="footer-text mb-4">
+1. The Genesis of Siyena Academy
+In an era defined by rapid technological shifts and the digital revolution, the traditional landscape of education is undergoing a profound transformation. Siyena Academy was founded on a singular, powerful premise: that education should not be confined to the four walls of a classroom, nor should it be limited by the pages of a textbook.
+
+Established in 2026, Siyena Academy has emerged as a beacon of modern learning in Sri Lanka. We represent the perfect synergy between academic rigor and technological innovation. Our journey began with a mission to empower the next generation of scientists, mathematicians, and digital innovators by providing them with tools that reflect the world they will eventually lead.
+
+2. Our Vision: Beyond the Horizon
+"To cultivate a generation of globally competitive, technologically fluent, and analytically driven leaders."
+
+At Siyena Academy, we don't just prepare students for exams; we prepare them for life. Our vision is to bridge the gap between local curricula and global standards. We envision a future where every Sri Lankan student, regardless of their location, has access to "Ultra-Premium" educational resources that were once reserved only for the elite. We are not just building a tuition center; we are building an ecosystem of excellence.
+
+3. Our Mission: The Digital Blueprint
+Our mission is multifaceted. We strive to:
+
+Demystify Science and Mathematics: By using interactive digital tools, we make complex concepts in Physics, Chemistry, and Algebra intuitive and engaging.
+
+Promote Digital Literacy: Every student at Siyena Academy interacts with a world-class Learning Management System (LMS), preparing them for a future dominated by software and data.
+
+Ensure Data-Driven Success: We believe that "what gets measured, gets improved." Our mission is to provide students and parents with real-time data on performance to ensure continuous growth.
+
+4. The Siyena LMS: An Ultra-Premium Experience
+The heart of Siyena Academy is our custom-built Learning Management System (LMS). Developed with precision by Gisara Sasvidu, this platform is designed to offer a seamless, high-performance experience that rivals global educational platforms.
+
+A. The Real-Time Student Marks Portal
+Gone are the days of waiting weeks for test results. At Siyena Academy, transparency is key. Our portal allows students to view their Unit Test and Term Test results instantly. This immediate feedback loop allows students to identify their weaknesses and rectify them before the next session.
+
+B. Comprehensive Attendance Tracking
+Consistency is the foundation of mastery. Our digital attendance system monitors every student’s presence. Parents receive updates, ensuring a secure and disciplined environment for learning. This data is also used to correlate attendance with performance, providing a holistic view of the student's journey.
+
+C. Financial Transparency & Fees Management
+We believe in a hassle-free administrative experience. Our secure backend allows parents to track monthly class fees, view payment histories, and manage pending dues with total transparency.
+
+5. Specialized Curriculum: From Foundation to Mastery
+Siyena Academy provides a structured academic path for students from Grade 06 to Grade 11 (O/L).
+
+Grade 06 - 07 (The Foundation): We focus on sparking curiosity. At this level, Science is about exploration, and Mathematics is about logic.
+
+Grade 08 (The Transition): This is a critical year. We provide a high-level reporting suite for Grade 08 Mathematics, including detailed performance analysis across various topics like Geometry and Statistics.
+
+Grade 09 - 10 (Skill Building): We intensify the focus on problem-solving and critical thinking, preparing students for the rigors of the O/L syllabus.
+
+Grade 11 (O/L Excellence): Our "Exam Command Center" approach ensures that students are not just studying, but are strategically preparing to secure "A" passes through past paper analysis and time-management training.
+
+6. Our Educational Philosophy: The Three Pillars
+Our teaching methodology is built upon three core pillars:
+
+Conceptual Clarity: We do not encourage rote memorization. We want students to understand the "Why" behind every scientific law and the "How" behind every mathematical formula.
+
+Technological Integration: Whether it is using Firebase for cloud storage of tutorials or using JavaScript-based interactive tools for learning, technology is baked into our DNA.
+
+Student-Centric Feedback: We actively listen to our community. The "Student Feedback" section of our platform is a vital organ that helps us refine our teaching methods every single month.
+
+7. Technical Prowess: Built for the Future
+The Siyena Academy web platform is a testament to modern engineering.
+
+Speed & Efficiency: Optimized for fast loading even on standard connections.
+
+Security: Utilizing Firebase and secure authentication to protect student data.
+
+Responsive Design: Accessible on laptops, tablets, and smartphones, ensuring that the classroom is always in your pocket.
+
+8. Leadership and Development
+Siyena Academy is driven by the technical vision of Gisara Sasvidu, an administrator and developer committed to excellence. By combining pedagogical expertise with full-stack development skills, Gisara has created a platform that is not only functional but also inspirational for young coders and students alike.
+
+9. Join the Siyena Revolution
+Siyena Academy is more than an institution; it is a movement. It is for the dreamers, the thinkers, and the achievers. We invite you to be a part of this journey. Whether you are a student looking to ace your exams or a parent looking for the best digital support for your child, Siyena Academy is your ultimate destination.
+
+"Siyena Academy: Empowering Minds, Digitizing Futures."
+
+Copyright © 2026 Siyena Academy. All Rights Reserved.
+Designed and Developed by Gisara Sasvidu.
+                </p>
+                <div class="mb-4">
+                    <a href="#" class="text-white mx-3"><i class="fab fa-facebook fa-2x"></i></a>
+                    <a href="#" class="text-white mx-3"><i class="fab fa-youtube fa-2x"></i></a>
+                    <a href="#" class="text-white mx-3"><i class="fab fa-whatsapp fa-2x"></i></a>
+		 <a href="#" class="text-white mx-3"><i class="fab fa-instagram fa-2x"></i></a>
+		 <a href="#" class="text-white mx-3"><i class="fab fa-tiktok fa-2x"></i></a>
+		 <a href="#" class="text-white mx-3"><i class="fab fa-twitter fa-2x"></i></a>
+                </div>
+                <p class="font-weight-bold" style="color: var(--siyena-yellow);">Designed and Developed by Gisara Sasvidu</p>
+            </div>
+            
+            <div class="bottom-bar text-center">
+                <div class="container">
+                    <p class="mb-0">Copyright &copy; 2026 <b>Siyena Academy</b>. All Rights Reserved. Empowering Minds, Digitizing Futures.</p>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.5.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>
